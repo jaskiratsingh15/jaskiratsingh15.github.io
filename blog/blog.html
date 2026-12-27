@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Jaskirat Singh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Consistent Navigation Bar matching your index.html -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">JS</a>
+        <div class="nav-links">
+            <a href="index.html#about">About</a>
+            <a href="index.html#research">Research</a>
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#skills">Skills</a>
+            <a href="blog-page.html" class="highlight-text">Blog</a>
+            <button id="theme-toggle" class="icon-btn" aria-label="Toggle Dark Mode" title="Toggle Theme">
+                🌓
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Blog Container -->
+    <main class="container">
+        
+        <!-- Header Section -->
+        <header class="blog-header">
+            <h1>Notes & <span class="highlight-text">Writings</span></h1>
+            <p>
+                Explorations in theoretical physics, computational simulations, quantum computing, and notes from workshops and research projects.
+            </p>
+
+            <!-- Topic Tags -->
+            <div class="filter-bar">
+                <button class="filter-tag active" data-filter="all">All Posts</button>
+                <button class="filter-tag" data-filter="quantum">Quantum Computing</button>
+                <button class="filter-tag" data-filter="astrophysics">Astrophysics</button>
+                <button class="filter-tag" data-filter="simulations">Simulations</button>
+            </div>
+        </header>
+
+        <!-- Blog Posts Section -->
+        <section class="section" style="padding-top: 40px;">
+            <div class="blog-feed">
+
+                <!-- Sample Post 1 -->
+                <article class="blog-card" data-category="quantum">
+                    <div class="blog-meta">
+                        <span class="blog-category">Quantum Computing</span>
+                        <span>•</span>
+                        <time datetime="2026-03-15">March 15, 2026</time>
+                        <span>•</span>
+                        <span>6 min read</span>
+                    </div>
+                    <h2><a href="#">Understanding Bell States and Quantum Entanglement</a></h2>
+                    <p class="blog-excerpt">
+                        A mathematical walkthrough of two-qubit entangled states, measurement correlations, and how Bell's inequality challenges classical local realism.
+                    </p>
+                    <div class="blog-footer">
+                        <div class="tech-stack" style="margin-top: 0;">
+                            <span>Quantum Mechanics</span>
+                            <span>Linear Algebra</span>
+                            <span>LaTeX</span>
+                        </div>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </article>
+
+                <!-- Sample Post 2 -->
+                <article class="blog-card" data-category="simulations">
+                    <div class="blog-meta">
+                        <span class="blog-category">Computational Physics</span>
+                        <span>•</span>
+                        <time datetime="2026-02-02">February 2, 2026</time>
+                        <span>•</span>
+                        <span>8 min read</span>
+                    </div>
+                    <h2><a href="#">Monte Carlo Methods in Statistical Mechanics</a></h2>
+                    <p class="blog-excerpt">
+                        Reflections and code snippets from modeling probabilistic systems and phase transitions using random sampling algorithms in Python.
+                    </p>
+                    <div class="blog-footer">
+                        <div class="tech-stack" style="margin-top: 0;">
+                            <span>Python</span>
+                            <span>Monte Carlo</span>
+                            <span>Statistical Physics</span>
+                        </div>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </article>
+
+                <!-- Sample Post 3 -->
+                <article class="blog-card" data-category="astrophysics">
+                    <div class="blog-meta">
+                        <span class="blog-category">Astrophysics & Cosmology</span>
+                        <span>•</span>
+                        <time datetime="2025-11-18">November 18, 2025</time>
+                        <span>•</span>
+                        <span>5 min read</span>
+                    </div>
+                    <h2><a href="#">Mapping Dark Matter via Weak Gravitational Lensing</a></h2>
+                    <p class="blog-excerpt">
+                        How subtle distortions in the shapes of distant background galaxies allow cosmologists to reconstruct large-scale dark matter mass distributions.
+                    </p>
+                    <div class="blog-footer">
+                        <div class="tech-stack" style="margin-top: 0;">
+                            <span>Dark Matter</span>
+                            <span>Cosmology</span>
+                            <span>Data Analysis</span>
+                        </div>
+                        <a href="#" class="read-more">Read Article →</a>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Consistent Footer matching your index.html -->
+    <footer class="footer">
+        <p class="extracurriculars">Extracurriculars: Tabla Player | Table Tennis Player</p>
+        <div class="footer-credits">
+            <p>© 2026 Designed & Engineered by Jaskirat Singh</p>
+            <p>All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Link to your existing theme toggle script -->
+    <script src="script.js"></script>
+
+    <!-- Lightweight Category Filter Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('.filter-tag');
+            const blogCards = document.querySelectorAll('.blog-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+
+                    const filterValue = button.getAttribute('data-filter');
+
+                    blogCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
