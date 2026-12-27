@@ -62,27 +62,21 @@
 
                 <h2>1. Constructing the Bell Basis</h2>
                 <p>
-                    Consider a two-qubit Hilbert space $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$. While the standard computational basis consists of separable states $\{\ket{00}, \ket{01}, \ket{01}, \ket{11}\}$, applying a Hadamard gate ($H$) followed by a Controlled-NOT ($\ext{CNOT}$) gate transforms these into four maximally entangled states known as the <strong>Bell states</strong>:
+                    Consider a two-qubit Hilbert space $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$. While the standard computational basis consists of separable states $\{\ket{00}, \ket{01}, \ket{01}, \ket{11}\}$, applying a Hadamard gate ($H$) followed by a Controlled-NOT ($\text{CNOT}$) gate transforms these into four maximally entangled states known as the <strong>Bell states</strong>:
                 </p>
 
                 <div class="math-block">
-                    $$|\Phi^+> = \rac{1}{\sqrt{2}}$$
-                    $$|\Psi^+>$$
+                    $$\ket{\Phi^+} = {\sqrt{2}}$$
+                    $$\ket{\Psi^+}$$
                 </div>
 
                 <blockquote>
-                    "If you measure the first qubit of $|\Phi^+
-angle$ in the computational basis and obtain $|0
-angle$, the second qubit instantaneously collapses to $|0
-angle$ with probability 1."
+                    "If you measure the first qubit of $\ket{\Phi^+}$ in the computational basis and obtain $\ket{0}$, the second qubit instantaneously collapses to $\ket{0}$ with probability 1."
                 </blockquote>
 
-                <h2>2. Simulating $|\Phi^+
-angle$ in Python</h2>
+                <h2>2. Simulating $\ket{\Phi^+}$ in Python</h2>
                 <p>
-                    Using a basic quantum circuit simulator, we can prepare $|\Phi^+
-angle$ from the initial ground state $|00
-angle$ in just two operations:
+                    Using a basic quantum circuit simulator, we can prepare $\ket{\Phi^+}$ from the initial ground state $\ket{00}$ in just two operations:
                 </p>
 
 <pre><code>from qiskit import QuantumCircuit
@@ -95,11 +89,8 @@ qc.measure_all()
 
                 <h2>3. Key Takeaways</h2>
                 <ul>
-                    <li><strong>Non-separability:</strong> A Bell state cannot be written as a single tensor product $|\psi
-angle_A \otimes |\phi
-angle_B$.</li>
-                    <li><strong>Maximum Entropy of Subsystems:</strong> Tracing out one qubit leaves the remaining qubit in a maximally mixed state $
-ho_A = rac{1}{2}I$.</li>
+                    <li><strong>Non-separability:</strong> A Bell state cannot be written as a single tensor product $\ket{\psi}_A \otimes \ket{\phi}_B$.</li>
+                    <li><strong>Maximum Entropy of Subsystems:</strong> Tracing out one qubit leaves the remaining qubit in a maximally mixed state $\rho_A = \frac{1}{2}I$.</li>
                     <li><strong>Applications:</strong> Bell pairs serve as the core resource for quantum teleportation, superdense coding, and entanglement-based quantum key distribution (E91).</li>
                 </ul>
             </div>
@@ -118,7 +109,7 @@ ho_A = rac{1}{2}I$.</li>
 
     <!-- Consistent Portfolio Footer -->
     <footer class="footer">
-        <p class="extracurriculars">Extracurriculars: Tabla Player | Table Tennis Player</p>
+        <!--<p class="extracurriculars">Extracurriculars: Tabla Player | Table Tennis Player</p>-->
         <div class="footer-credits">
             <p>© 2026 Designed & Engineered by Jaskirat Singh</p>
             <p>All Rights Reserved</p>
