@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Understanding Bell States and Quantum Entanglement | Jaskirat Singh</title>
+    <!-- Root-relative path to shared stylesheet -->
+    <link rel="stylesheet" href="/styles.css">
+    
+    <!-- MathJax for rendering LaTeX equations cleanly, moved to the primary file -->
+    
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+
+</head>
+<body>
+
+    <!-- Consistent Navigation Bar -->
+    <nav class="navbar">
+        <a href="/" class="nav-logo">JS</a>
+        <div class="nav-links">
+            <a href="/#about">About</a>
+            <a href="/#research">Research</a>
+            <a href="/#projects">Projects</a>
+            <a href="/#skills">Skills</a>
+            <a href="/blog/" class="highlight-text">Blog</a>
+            <button id="theme-toggle" aria-label="Toggle Theme" class="icon-btn">🌓</button>
+        </div>
+    </nav>
+
+    <!-- Main Full-Article Container -->
+    <main class="article-wrapper">
+        
+        <a href="/blog/" class="back-link">← Back to All Posts</a>
+
+        <article>
+            <!-- Post Header -->
+            <header class="article-header">
+                <div class="blog-meta">
+                    <span class="blog-category">Quantum Computing</span>
+                    <span>•</span>
+                    <time datetime="2026-03-15">March 15, 2026</time>
+                    <span>•</span>
+                    <span>6 min read</span>
+                </div>
+                <h1 class="article-title">Understanding Bell States and Quantum Entanglement</h1>
+                <p class="article-subtitle">
+                    A mathematical walkthrough of two-qubit entangled states, measurement correlations, and how Bell's inequality challenges classical local realism.
+                </p>
+                <div class="tech-stack" style="margin-top: 18px;">
+                    <span>Quantum Mechanics</span>
+                    <span>Linear Algebra</span>
+                    <span>Qiskit</span>
+                </div>
+            </header>
+
+            <!-- Post Body -->
+            <div class="article-content">
+                <p>
+                    Quantum entanglement is one of the defining features separating quantum mechanics from classical physics. When two qubits become entangled, the quantum state of each particle cannot be described independently of the state of the other, even when separated by large distances.
+                </p>
+
+                <h2>1. Constructing the Bell Basis</h2>
+                <p>
+                    Consider a two-qubit Hilbert space $\mathcal{H} = \mathbb{C}^2 \otimes \mathbb{C}^2$. While the standard computational basis consists of separable states $\{|00
+angle, |01
+angle, |10
+angle, |11
+angle\}$, applying a Hadamard gate ($H$) followed by a Controlled-NOT ($	ext{CNOT}$) gate transforms these into four maximally entangled states known as the <strong>Bell states</strong>:
+                </p>
+
+                <div class="math-block">
+                    $$|\Phi^+
+angle = rac{1}{\sqrt{2}}ig(|00
+angle + |11
+angleig), \qquad |\Phi^-
+angle = rac{1}{\sqrt{2}}ig(|00
+angle - |11
+angleig)$$
+                    $$|\Psi^+
+angle = rac{1}{\sqrt{2}}ig(|01
+angle + |10
+angleig), \qquad |\Psi^-
+angle = rac{1}{\sqrt{2}}ig(|01
+angle - |10
+angleig)$$
+                </div>
+
+                <blockquote>
+                    "If you measure the first qubit of $|\Phi^+
+angle$ in the computational basis and obtain $|0
+angle$, the second qubit instantaneously collapses to $|0
+angle$ with probability 1."
+                </blockquote>
+
+                <h2>2. Simulating $|\Phi^+
+angle$ in Python</h2>
+                <p>
+                    Using a basic quantum circuit simulator, we can prepare $|\Phi^+
+angle$ from the initial ground state $|00
+angle$ in just two operations:
+                </p>
+
+<pre><code>from qiskit import QuantumCircuit
+
+qc = QuantumCircuit(2)
+qc.h(0)        # Put qubit 0 into superposition
+qc.cx(0, 1)    # Entangle qubit 0 (control) with qubit 1 (target)
+qc.measure_all()
+</code></pre>
+
+                <h2>3. Key Takeaways</h2>
+                <ul>
+                    <li><strong>Non-separability:</strong> A Bell state cannot be written as a single tensor product $|\psi
+angle_A \otimes |\phi
+angle_B$.</li>
+                    <li><strong>Maximum Entropy of Subsystems:</strong> Tracing out one qubit leaves the remaining qubit in a maximally mixed state $
+ho_A = rac{1}{2}I$.</li>
+                    <li><strong>Applications:</strong> Bell pairs serve as the core resource for quantum teleportation, superdense coding, and entanglement-based quantum key distribution (E91).</li>
+                </ul>
+            </div>
+
+            <!-- Post Footer -->
+            <footer class="article-footer">
+                <a href="/blog/" class="btn btn-secondary">← All Articles</a>
+                <div class="tech-stack" style="margin-top: 0;">
+                    <span>#QuantumInformation</span>
+                    <span>#PhysicsNotes</span>
+                </div>
+            </footer>
+        </article>
+
+    </main>
+
+    <!-- Consistent Portfolio Footer -->
+    <footer class="footer">
+        <p class="extracurriculars">Extracurriculars: Tabla Player | Table Tennis Player</p>
+        <div class="footer-credits">
+            <p>© 2026 Designed & Engineered by Jaskirat Singh</p>
+            <p>All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- Root-relative path to shared theme toggle script -->
+    <script src="/script.js"></script>
+</body>
+</html>
