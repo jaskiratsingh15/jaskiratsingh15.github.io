@@ -346,6 +346,56 @@ a {
 }
 
 
+/*404 ERROR PAGE LAYOUT*/
+.error-container {
+    min-height: calc(100vh - 100px); /* Accounts for navbar height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 24px;
+    max-width: 680px;
+    margin: 0 auto;
+}
+
+.error-code {
+    font-size: 6rem;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    color: var(--accent-color);
+    margin-bottom: 16px;
+}
+
+.error-title {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 16px;
+    color: var(--text-main);
+}
+
+.error-message {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    max-width: 500px;
+}
+
+.error-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 650px) {
+    .error-code { font-size: 4.5rem; }
+    .error-title { font-size: 1.6rem; }
+}
+
+
 /* BLOG PAGE LAYOUT */
 .blog-header {
     padding: 60px 0 40px 0;
