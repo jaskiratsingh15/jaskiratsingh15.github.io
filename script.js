@@ -19,3 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('portfolio-theme', targetTheme);
     });
 });
+
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+};
